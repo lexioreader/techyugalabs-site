@@ -1,0 +1,207 @@
+---
+title: "How to Read EPUB Files on Android (2026): Open, Import, Pick an App"
+description: "How to read EPUB files on Android in 2026: open a downloaded EPUB, add it to Play Books or Kindle, deal with ACSM and DRM files, and pick the right reader app."
+pubDate: 2026-12-15
+category: ebook-readers
+tags: [epub, android, how to, ebook readers, google play books, kindle, drm, acsm, read aloud]
+appCta: pagesage
+author: Akshay C K
+sourceKeyword: how to read epub on android
+---
+
+You've got a book as an EPUB file, maybe a DRM-free purchase, a free classic from Project Gutenberg, or a file a friend sent you, and you tap it on your Android phone. Instead of a book, you get "Can't open file" or a list of apps that have nothing to do with reading. Here's how to read EPUB on Android properly: what to install, how to open the file, what to do when it won't open, and which reader suits the kind of reading you do. Most of the time it takes about two minutes.
+
+Disclosure before you read further: I build one of the reader apps mentioned here, [ReadYuga](/apps/pagesage). This is a how-to first. Most of the steps work with any reader, and where another app is the better choice for your situation, I say so plainly.
+
+## The one-minute answer
+
+Android doesn't come with a dedicated EPUB reader, so you need one app. Which one depends on where the book came from:
+
+- **A DRM-free EPUB you downloaded** (Project Gutenberg, Standard Ebooks, an author's site, Humble Bundle, a file from a friend): install any reader below, then open the file from your Files or Downloads app with "Open with". Two minutes, no account needed with most readers.
+- **You want the book on every device, signed in with Google:** upload it to [Google Play Books](https://play.google.com/store/apps/details?id=com.google.android.apps.books). It's free and syncs across your phone, tablet and the web.
+- **You live in the Kindle app:** send the EPUB to your Kindle library with Send to Kindle. Amazon converts it for you.
+- **You got an `.acsm` file instead of an `.epub`:** that's a DRM license, not the book. You need a reader that supports Adobe DRM, covered below.
+- **It's a library loan:** use [Libby](https://play.google.com/store/apps/details?id=com.overdrive.mobile.android.libby) with your library card and read it there.
+
+If you just want one good free app for your own EPUBs, ReadEra, Lithium, Readest and ReadYuga are all solid starting points. The comparison table further down shows how they differ.
+
+## How I researched this
+
+Everything here was checked in December 2026. The steps for Google Play Books come from [Google's own help page on uploading PDF and EPUB files](https://support.google.com/googleplay/answer/11012086?hl=en), and the Kindle steps from [Amazon's Send to Kindle help page](https://www.amazon.com/gp/help/customer/display.html?nodeId=G5WYD9SAF7PGXRNA). App details (formats, ads, pricing model, ratings, install counts) come from each app's Google Play listing, read through the AppGoblin listing mirror because Play pages don't load for automated tools, plus each developer's own site where one exists.
+
+I use ReadYuga daily on Android because I build it, so its section comes from hands-on use. For the other apps, I'm describing documented behavior and current listings, not a controlled test on my own phone. Where something couldn't be confirmed, I've said so instead of guessing.
+
+## Why your phone says "Can't open file"
+
+EPUB is the standard open format for ebooks. Unlike a PDF, an EPUB has no fixed pages: the text reflows to fit your screen, and you choose the font, size and spacing. That's what makes it so much more comfortable than PDF on a phone.
+
+The catch is that phones don't ship with an EPUB reader the way they ship with a photo viewer. When nothing on your phone has registered itself as an EPUB app, Android either shows an error or offers whatever apps claim they can handle "any file", which is why you might see a video player or a gallery app in the list. Installing one reader fixes this permanently.
+
+## Step 1: Work out what kind of file you have
+
+Before you install anything, check what you actually have, because it decides everything else.
+
+| What you have | Where it usually comes from | What to use |
+|---|---|---|
+| `.epub` file, DRM-free | Project Gutenberg, Standard Ebooks, indie authors, Humble Bundle, DRM-free stores, files from friends | Any EPUB reader app |
+| `.acsm` file | Ebook stores and some libraries that use Adobe DRM | A reader with Adobe DRM support (see below) |
+| Book bought inside an app | Kindle, Google Play Books, Kobo, Apple Books | The store's own app |
+| Library loan | Your public library through Libby | Libby (or Kindle, US only) |
+
+Most problems people run into come from row two. An ACSM file looks like an ebook in your Downloads folder, but it's only a small license file that tells a DRM-capable app where to fetch the real, encrypted book.
+
+## How to open an EPUB you downloaded
+
+This works the same way with almost every reader app:
+
+1. **Install a reader app** from Google Play. Any of the apps in the comparison below will do.
+2. **Open your Files app** (on most phones it's called Files, My Files or Downloads) and go to the folder where the EPUB landed, usually Downloads.
+3. **Tap the EPUB.** If Android asks which app to use, pick your reader. Choose "Always" if you want EPUBs to open there every time.
+4. **Or import from inside the reader.** Every reader has an "Add book", "Open file" or "+" button in its library. Tapping it opens Android's file picker, where you select the EPUB. Some readers, like ReadEra, can also scan your phone's storage and add every book they find.
+
+The second route is more reliable on phones where the Files app is fussy, and it's the only route that works for EPUBs saved inside cloud storage apps like Google Drive: open the picker from your reader, switch to Drive in the picker's side menu, and pick the file.
+
+**A tip that saves frustration:** if an EPUB keeps opening in the wrong app, go to Settings, then Apps, open the app it keeps launching, find "Open by default" and clear its defaults. The next time you tap an EPUB, Android will ask again.
+
+## How to read EPUB on Android with Google Play Books
+
+Play Books may already be on your phone, and it's free. Its biggest advantage is sync: according to Google, uploaded EPUBs can be read "on any device you sign in to".
+
+Google's help page lists two ways to add your own EPUB:
+
+1. **From your Files or Downloads app:** find the EPUB, tap More (the three dots), then **Open with**, and choose **Play Books** or **Upload to Play Books**.
+2. **From Gmail:** email the EPUB to yourself as an attachment, open the email on your phone, tap the attachment, then **Upload to Play Books**.
+
+Your book then appears under **Library**, then **Uploads**. Google notes that the "Enable PDF uploading" setting in Play Books is only needed for PDFs, so you can skip it for EPUBs.
+
+What to know before you commit to it:
+
+- **You need a Google account,** and your book is uploaded to Google's servers. That's how sync works. If you'd rather your books stayed on your phone, use one of the offline readers instead.
+- **Use DRM-free files.** Play Books is built to read DRM-free EPUBs and the books you buy from Google. It won't open an Adobe-protected ACSM book.
+- **Some files get stuck on "Processing".** People report this with EPUBs that have small structural errors. A common fix is opening the book in the free desktop app [Calibre](https://calibre-ebook.com/) and converting it to EPUB again, which rewrites the file cleanly. That's a community workaround, not an official Google fix.
+
+## How to read EPUB in the Kindle app
+
+The Kindle app can't open an EPUB file directly, but Amazon's Send to Kindle service accepts EPUB and adds it to your Kindle library, where it shows up in the Kindle app on your phone and on any Kindle device.
+
+According to [Amazon's help page](https://www.amazon.com/gp/help/customer/display.html?nodeId=G5WYD9SAF7PGXRNA), EPUB is a supported Send to Kindle file type, and you can send documents "from your iOS or Android phone or tablet using the free Kindle app". You can also upload files through Send to Kindle on the web, which takes documents of 200 MB or smaller, or send them from your registered Send to Kindle email address.
+
+A few things to know:
+
+- **Amazon converts the file.** What arrives in your library is a Kindle-format copy, not your original EPUB, so occasional layout quirks are normal.
+- **It only works with DRM-free EPUBs.** A protected book from another store won't go through.
+- **MOBI is no longer on Amazon's list** of supported Send to Kindle types. If you have old MOBI files, an app that reads MOBI directly (ReadEra, Moon+ Reader, Readest and PocketBook all do) is simpler.
+
+If most of your reading already happens in Kindle, this keeps everything in one place. If you want to keep your own files as files, a standalone reader is the better home.
+
+## What to do with an ACSM file
+
+If you bought an ebook from a store that uses Adobe DRM, or borrowed one through a library system that does, you'll download a file ending in `.acsm`. Most readers, including Google Play Books, Kindle, ReadEra, Moon+ Reader and ReadYuga, can't open these, because they don't include Adobe's DRM system.
+
+You need a reader that does:
+
+- **[PocketBook Reader](https://play.google.com/store/apps/details?id=com.obreey.reader)** advertises "full support for protected books (DRM and LCP)" in its listing. It's free with in-app purchases, has no ads, and also reads 26 formats.
+- **Aldiko** has long been the other Android option for Adobe-protected books. I couldn't confirm the current version's DRM setup for this guide, so check its Play listing before relying on it.
+
+Open the ACSM file with one of these, sign in with a free Adobe ID when asked, and the app downloads the real book. If you'd rather avoid DRM altogether, many independent stores and publishers sell DRM-free EPUBs, which open in any reader and stay yours.
+
+## Library ebooks: use Libby
+
+For public library ebooks, the simplest route is [Libby](https://play.google.com/store/apps/details?id=com.overdrive.mobile.android.libby) by OverDrive. You add your library card, borrow, and read inside Libby, with no files to manage and no DRM steps. It's free, ad-free, and rated 4.8 stars from about 772,000 ratings. In the US, Libby can also send many loans to Kindle.
+
+## Choosing an EPUB reader app on Android
+
+If you'll be reading your own EPUB files regularly, a dedicated reader is worth it. Here's how the main options compare. Ratings and install counts are from each app's Google Play listing in December 2026, as mirrored by AppGoblin.
+
+| App | Formats | Cost | Read aloud | Adobe DRM | Good to know |
+|---|---|---|---|---|---|
+| [Google Play Books](https://play.google.com/store/apps/details?id=com.google.android.apps.books) | EPUB, PDF uploads | Free | Not documented for uploads | No | Syncs everywhere, needs a Google account |
+| [ReadEra](https://play.google.com/store/apps/details?id=org.readera) | EPUB, MOBI, AZW3, FB2, PDF, DjVu, DOCX and more | Free, no ads; one-time Premium | Yes (background listening with Premium) | No | 4.9 stars, about 57M installs |
+| [Moon+ Reader](https://play.google.com/store/apps/details?id=com.flyersoft.moonreader) | EPUB, MOBI, AZW3, FB2, PDF, DjVu, CBZ and more | Free with ads; paid Pro | Pro only | No | Deepest customization |
+| [Lithium](https://play.google.com/store/apps/details?id=com.faultexception.reader) | EPUB only | Free, no ads; Pro license | Not listed | No | Clean and simple |
+| [Librera](https://play.google.com/store/apps/details?id=com.foobnix.pdf.reader) | EPUB, PDF, MOBI and more | Free with ads | Yes | No | Lightweight |
+| [PocketBook Reader](https://play.google.com/store/apps/details?id=com.obreey.reader) | 26 formats incl. EPUB, PDF, MOBI, FB2, DjVu | Free, no ads; in-app purchases | Yes | Yes (DRM and LCP) | The pick for ACSM books |
+| [Readest](https://play.google.com/store/apps/details?id=com.bilingify.readest) | EPUB, PDF, MOBI, AZW3, FB2, CBZ, TXT | Free, no ads; in-app purchases | Yes, with offline voices | No | Also on iOS and desktop, optional sync |
+| [ReadYuga](https://play.google.com/store/apps/details?id=com.pagesage.app) | EPUB, PDF (including scanned PDFs) | Free, no ads; one-time Pro | Yes | No | On-device AI help, offline dictionary |
+
+A few notes on the ones people ask me about most:
+
+**ReadEra** is the safest default. It's free, has no ads, needs no account, and opens almost any ebook format you'll come across. Its 4.9-star rating from around 1.6 million ratings is the strongest in this group. If you also have MOBI, FB2 or DjVu files, it handles them all. I compared it with my own app in detail in [ReadEra vs ReadYuga](/guides/readera-vs-readyuga).
+
+**Moon+ Reader** is for people who love tuning every margin, gesture and animation. The free version has ads, and read-aloud is a Pro feature. It's been a favourite for over a decade, and I covered it in [Moon+ Reader vs ReadYuga](/guides/moon-reader-vs-readyuga).
+
+**Lithium** does one thing: EPUB, cleanly and without ads. If every book you own is an EPUB and you want a calm, simple app, it's a good fit. Its Pro license adds sync of your reading position and highlights through Google Drive, plus custom themes.
+
+**Readest** is newer, open source, and the most cross-platform option here, with apps for Android, iOS and desktop. It has text-to-speech with downloadable offline voices and optional sync through its own cloud or your Google Drive, OneDrive or WebDAV.
+
+**ReadYuga**, my app, is built for reading your own EPUB and PDF files with help when you need it. It's free with no ads and no account: you get scroll or page-turn reading, reading fonts including Literata, OpenDyslexic and Atkinson Hyperlegible, adjustable spacing and margins, highlights, a tap-to-define offline dictionary, and read-aloud with your phone's voices. What sets it apart is on-device AI: select a passage to have it explained, check what a word means in that exact sentence, or summarize the page, with nothing uploaded. You can try each AI feature 5 times free, and a one-time Pro purchase (no subscription) unlocks the AI and natural-sounding neural voices. Its limits: it doesn't open MOBI, AZW3 or FB2, doesn't support Adobe DRM, doesn't sync between devices yet, and it's Android-only. More in my guide to [AI book reader apps for Android](/guides/ai-book-reader-apps-android).
+
+## Which should you pick?
+
+- **"I just want to open this one EPUB."** Google Play Books if you're signed in with Google anyway, otherwise ReadEra.
+- **"I have a big folder of mixed ebooks."** ReadEra, or Moon+ Reader if you like customizing.
+- **"All my books are EPUBs and I want something simple."** Lithium.
+- **"I read on my phone, a tablet and a laptop."** Google Play Books for zero setup, or Readest if you want your own files and your own cloud.
+- **"My book came as an ACSM file."** PocketBook Reader.
+- **"I borrow from the library."** Libby.
+- **"I want to listen while I read."** ReadEra, Readest or ReadYuga, which all read aloud in the free version.
+- **"I'd like help with tricky passages without sending my book anywhere."** ReadYuga.
+
+## Making EPUBs comfortable on a phone
+
+Once the book is open, a few settings make a bigger difference than the choice of app:
+
+- **Pick a reading font.** Phone system fonts are designed for menus, not novels. A book face like Literata or Merriweather is easier on the eyes for long sessions, and OpenDyslexic or Atkinson Hyperlegible help some readers with dyslexia or low vision. Most good readers include at least one of these.
+- **Raise the line spacing a notch.** Slightly looser lines are the single most effective comfort change on a small screen.
+- **Choose scroll or pages deliberately.** Page turns help you keep your place and give a sense of progress. Vertical scrolling feels more natural for one-handed reading on a commute. Most readers offer both, so try each for a chapter.
+- **Use a dark or sepia theme at night.** It's gentler than bright white, especially in bed.
+- **Try read-aloud.** Many readers can read EPUBs aloud using your phone's built-in voices, which is great for walks and chores. Some offer higher-quality voices as an upgrade.
+
+## When an EPUB still won't open
+
+- **"Can't open file" even with a reader installed:** open the reader first and import the book from its own "Add book" button instead of tapping the file.
+- **The file ends in `.acsm`:** it's a DRM license, not a book. Use PocketBook Reader, as described above.
+- **The book opens but chapters are blank or garbled:** the file may be damaged or badly made. Download it again, or open it in Calibre on a computer and convert it to EPUB again.
+- **Play Books is stuck on "Processing":** wait a few minutes, then try the Calibre re-save trick, or just use a local reader instead.
+- **The book is from Kindle, Kobo or Apple Books:** purchases from those stores are locked to their own apps. Read them there.
+
+## FAQ
+
+### Can I read EPUB on Android without an app?
+
+Not really. Android doesn't include a dedicated EPUB reader, so you need one app. If Google Play Books is already on your phone, you can use that without installing anything new. Otherwise, a free reader like ReadEra or Lithium takes a minute to install.
+
+### Is Google Play Books good for reading EPUB files?
+
+Yes, for DRM-free EPUBs. It's free and syncs your uploaded books across devices you sign in to. The trade-offs are that you need a Google account, your files are uploaded to Google, and it won't open Adobe-protected ACSM books.
+
+### Can the Kindle app open EPUB files?
+
+Not directly. Use Send to Kindle, from the Kindle app, the Send to Kindle website or your Send to Kindle email address. Amazon converts DRM-free EPUBs and adds them to your Kindle library.
+
+### What is an ACSM file and how do I open it on Android?
+
+An ACSM file is a license for an Adobe DRM-protected ebook, not the ebook itself. Open it with a reader that supports Adobe DRM, such as PocketBook Reader, and sign in with an Adobe ID. The app then downloads the actual book.
+
+### Can Android read EPUB books aloud?
+
+Yes. Many reader apps, including ReadEra, Readest, PocketBook, Librera and ReadYuga, read EPUBs aloud using your phone's text-to-speech voices. In Moon+ Reader, read-aloud is part of the Pro version.
+
+### Is EPUB or PDF better for reading on a phone?
+
+EPUB, for most books. Its text reflows to fit your screen, and you control the font, size and spacing. PDFs keep a fixed page layout, which is better for textbooks, magazines and anything with complex layouts, but means zooming and panning on a small screen.
+
+## The honest conclusion
+
+Reading an EPUB on Android takes one app and two minutes. If you want zero decisions, upload the book to Google Play Books. If you'd rather keep your files on your phone, ReadEra is the dependable free default, Lithium is the calm EPUB-only option, and Readest is the one to pick if you read across phones, tablets and computers. For ACSM books, use PocketBook Reader. For library loans, use Libby.
+
+If you'd like a reader that can also explain a difficult passage or summarize a page without sending your book anywhere, that's what I built [ReadYuga](/apps/pagesage) for. It's free to install, so open the EPUB you're reading right now and see whether it suits you.
+
+<p class="store-links">
+  <strong>ReadYuga:</strong>
+  <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.pagesage.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5V3.5c0-.58.3-1.07.75-1.35L13.19 12 3.75 21.85c-.45-.28-.75-.78-.75-1.35m14.54-6.97l-3.1 1.75-2.78-2.28 2.78-2.28 3.1 1.75c.99.56.99 1.5 0 2.06M15.5 8.66l-9.26 5.24 7.7-7.33 1.56 2.09m-7.7 11.51l9.26 5.24-1.56 2.09-7.7-7.33"/></svg>Google Play</a><span class="store-btn store-btn-ghost">iOS: coming later</span>
+</p>
+
+---
+
+*This guide was researched and written by [Akshay C K](/about#author), founder of TechYuga Labs, in December 2026. I build ReadYuga, one of the apps covered. Where another app is the better choice, I've said so. Corrections welcome at [support@techyugalabs.com](mailto:support@techyugalabs.com).*
