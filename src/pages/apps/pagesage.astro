@@ -146,20 +146,19 @@ const articleSchema = {
           </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual">
+          <div class="phone-glow" aria-hidden="true"></div>
           <div class="phone-frame">
             <div class="phone-screen">
-              <div class="chapter-label">Chapter 7</div>
-              <h3 class="page-title">The Weight of Attention</h3>
-              <div class="page-text">
-                <p>In the span of a human lifetime, the attention we give to any single thing has become, quietly and then all at once, the most valuable currency we have.</p>
-                <p>What used to be given freely is now rationed: parcelled out between inboxes, notifications, headlines, and the ambient dread of the next thing to look at.</p>
-              </div>
-              <div class="ai-chip">
-                <span class="ai-dot"></span>
-                AI · Summarizing on-device
-              </div>
-            </div>
+              <img
+                src="/images/readyuga-library.webp"
+                alt="The ReadYuga library on Android: a Continue reading card for Frankenstein above a grid of classic book covers."
+                width="600"
+                height="1160"
+                loading="eager"
+                decoding="async"
+                fetchpriority="high"
+              />            </div>
           </div>
         </div>
       </div>
@@ -360,93 +359,62 @@ const articleSchema = {
 
   .trust-row strong { color: var(--color-text); font-weight: 600; }
 
-  /* Hero visual — CSS illustration (no image dependency yet) */
-  .hero-visual { display: flex; justify-content: center; }
-
-  /* Phone mockup: deliberately locked to dark values regardless of the page
-     theme. It's a product asset representing "ReadYuga showing a book in
-     reading mode"; swapping its colors with the theme would make it fade
-     into the page in light mode. */
-  .phone-frame {
-    width: 280px;
-    aspect-ratio: 9 / 19;
-    background: linear-gradient(180deg, #1a2235, #0f1522);
-    border: 1px solid #2a3449;
-    border-radius: 2rem;
-    padding: 0.75rem;
-    box-shadow:
-      0 40px 80px -20px rgb(0 0 0 / 0.5),
-      0 0 0 1px rgb(200 165 107 / 0.12);
+  /* Hero visual: a real app screenshot in a dark phone frame. The frame is
+     locked to dark values in both themes (it's the device, not the page). */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
     position: relative;
+    isolation: isolate;
   }
+
+  /* Glow behind the phone: the screenshot's warm cover tones plus the
+     icon's green, so the device looks lit by its own screen. */
+  .phone-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 560px;
+    height: 640px;
+    transform: translate(-50%, -50%);
+    background:
+      radial-gradient(closest-side at 40% 40%, rgb(190 120 70 / 0.24), transparent),
+      radial-gradient(closest-side at 65% 70%, rgb(63 174 120 / 0.16), transparent);
+    filter: blur(10px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .phone-frame {
+    width: 290px;
+    padding: 9px;
+    border-radius: 2.4rem;
+    background: linear-gradient(160deg, #3a3f49 0%, #1b1f27 35%, #0c0f15 70%, #2a2e36 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.18),
+      inset 0 0 0 1px rgb(255 255 255 / 0.05),
+      0 50px 90px -30px rgb(0 0 0 / 0.7),
+      0 20px 40px -20px rgb(0 0 0 / 0.5);
+    position: relative;
+    transform: rotate(-2deg);
+    transition: transform 500ms ease;
+  }
+  .hero-visual:hover .phone-frame { transform: rotate(0deg) translateY(-4px); }
 
   .phone-screen {
-    height: 100%;
-    background: #0a0e1a;
-    border-radius: 1.5rem;
-    padding: 1.5rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    border-radius: 1.9rem;
     overflow: hidden;
     position: relative;
+    background: #0a0e1a;
+    line-height: 0;
   }
 
-  .chapter-label {
-    font-size: 0.7rem;
-    color: #d9bc8a;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    text-align: center;
+  .phone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  .page-title {
-    font-family: var(--font-serif);
-    font-size: 1.125rem;
-    color: #eef0f6;
-    text-align: center;
-    margin: 0 0 0.75rem;
-    letter-spacing: -0.01em;
-  }
-
-  .page-text p {
-    font-family: var(--font-serif);
-    font-size: 0.75rem;
-    line-height: 1.55;
-    color: #b4bcd0;
-    margin: 0 0 0.625rem;
-  }
-
-  .ai-chip {
-    position: absolute;
-    bottom: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.4rem 0.75rem;
-    font-size: 0.65rem;
-    color: #e5d0ad;
-    background: rgb(200 165 107 / 0.1);
-    border: 1px solid rgb(200 165 107 / 0.3);
-    border-radius: 100px;
-    white-space: nowrap;
-  }
-
-  .ai-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #d9bc8a;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 0.4; transform: scale(0.8); }
-    50% { opacity: 1; transform: scale(1.1); }
-  }
 
   /* Features */
   .features { padding: 5rem 0; }
@@ -474,8 +442,41 @@ const articleSchema = {
   .features-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 2rem 2.5rem;
+    gap: 1.25rem;
   }
+
+  /* Feature tiles: glass, with a gold light that rises on hover. */
+  .feature {
+    padding: 1.75rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    border-radius: var(--radius-lg);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+  }
+  .feature::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      90% 60% at 0% 0%,
+      var(--leak-gold),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .feature:hover {
+    border-color: color-mix(in oklab, var(--color-gold-500) 30%, var(--glass-border));
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+    transform: translateY(-2px);
+  }
+  .feature:hover::before { opacity: 1; }
 
   .feature h3 {
     font-family: var(--font-serif);
@@ -496,18 +497,21 @@ const articleSchema = {
   /* FAQ */
   .faq {
     padding: 5rem 0;
-    background: color-mix(in oklab, var(--color-ink-900) 50%, var(--color-bg));
-    border-top: 1px solid var(--color-border);
-    border-bottom: 1px solid var(--color-border);
   }
 
+  /* FAQ as one glass panel. */
   .faq-list {
-    max-width: 60ch;
+    max-width: 64ch;
+    padding: 0.5rem 1.75rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+    border-radius: var(--radius-xl);
   }
 
   .faq-list details {
     padding: 1.25rem 0;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--glass-border);
   }
 
   .faq-list details:last-child { border-bottom: none; }
@@ -548,22 +552,22 @@ const articleSchema = {
   .cta-card {
     text-align: center;
     padding: 4rem 2rem;
-    background: linear-gradient(135deg, var(--color-ink-900), var(--color-ink-800));
-    border: 1px solid color-mix(in oklab, var(--color-gold-500) 20%, var(--color-border));
+    background: var(--glass-bg-strong);
+    border: 1px solid color-mix(in oklab, var(--color-gold-500) 22%, var(--glass-border));
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
     border-radius: var(--radius-xl);
     position: relative;
     overflow: hidden;
   }
 
+  /* Gold light from the top edge, green wash from below. */
   .cta-card::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in oklab, var(--color-gold-500) 15%, transparent),
-      transparent 60%
-    );
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, var(--leak-gold), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 50% 120%, rgb(63 174 120 / 0.12), transparent 70%);
     pointer-events: none;
   }
 
@@ -585,7 +589,8 @@ const articleSchema = {
      (768 px) kept a 2-col layout with a cramped text column. */
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .phone-frame { width: 240px; }
+    .phone-frame { width: 250px; }
+    .phone-glow { width: 420px; height: 500px; }
     .features-grid { grid-template-columns: 1fr; gap: 1.75rem; }
   }
 
@@ -593,7 +598,10 @@ const articleSchema = {
     .hero { padding: 2.5rem 0 1.5rem; }
     .features, .faq, .cta-section { padding: 3rem 0; }
     .cta-card { padding: 2.5rem 1.25rem; }
-    .phone-frame { width: 200px; }
+    .phone-frame { width: 220px; }
+    .phone-glow { width: 320px; height: 420px; }
+    .faq-list { padding: 0.25rem 1.125rem; }
+    .feature { padding: 1.375rem; }
     /* CTA pair goes full-width stacked so each button is one clean tap
        target instead of wrapping into an awkward 2-row flex. */
     .cta-row { flex-direction: column; align-items: stretch; }

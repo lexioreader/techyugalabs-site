@@ -94,28 +94,51 @@ const organizationSchema = {
   /* Hero — minimal, confident, no CTA stack. The nav + apps section below
      are where visitors go next; forcing a button cluster makes the page
      feel like a marketing landing page, not a studio homepage. */
+  /* No overflow clip: the glow fades into the next section instead of
+     stopping at a hard edge (html already hides horizontal overflow). */
   .hero {
     padding: 8rem 0 6rem;
     position: relative;
-    overflow: hidden;
   }
 
+  /* Light leak behind the headline: a warm bloom over the words plus a
+     thin diagonal streak, like light catching a lens. Sits on top of the
+     site-wide .ambient layer. */
   .hero::before {
     content: '';
     position: absolute;
-    top: -40%;
-    left: 50%;
-    width: 900px;
+    top: -55%;
+    left: -10%;
+    width: 1000px;
     height: 900px;
-    background: radial-gradient(
-      circle,
-      color-mix(in oklab, var(--color-gold-500) 8%, transparent),
-      transparent 55%
-    );
-    transform: translateX(-50%);
+    background: radial-gradient(closest-side, var(--leak-gold), transparent);
     pointer-events: none;
     z-index: -1;
   }
+
+  /* Dark theme only: on cream paper the streak reads as a smudge. */
+  .hero::after {
+    display: none;
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 30%;
+    width: 160px;
+    height: 160%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(229 208 173 / 0.07),
+      transparent
+    );
+    transform: rotate(28deg);
+    filter: blur(18px);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 50%, transparent 85%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 50%, transparent 85%);
+    pointer-events: none;
+    z-index: -1;
+  }
+  :global(html.dark) .hero::after { display: block; }
 
   .eyebrow {
     display: inline-block;
@@ -160,7 +183,13 @@ const organizationSchema = {
     align-items: baseline;
     gap: 1rem;
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--color-gold-500) 45%, transparent),
+      var(--glass-border) 40%,
+      transparent
+    ) 1;
   }
 
   .section-head h2 {

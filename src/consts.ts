@@ -68,6 +68,9 @@ export const APPS = [
     status: 'live' as const,
     storeUrl: 'https://play.google.com/store/apps/details?id=com.pagesage.app',
     accentColor: '#c8a56b',
+    // App icon + the colour of the glow behind it on cards (the icon's green).
+    icon: '/images/readyuga-icon.webp',
+    glowColor: '#3fae78',
   },
 ] as const;
 

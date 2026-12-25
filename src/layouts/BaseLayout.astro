@@ -62,6 +62,10 @@ const {
     <Analytics />
   </head>
   <body>
+    <!-- Fixed light-leak layer behind every page (styles in global.css).
+         A span for the leak: the global `div { max-width: 100vw }` cap
+         would clip its oversized glow. -->
+    <div class="ambient" aria-hidden="true"><span class="leak"></span></div>
     <a href="#main" class="skip-link">Skip to content</a>
     <Header />
     <main id="main">

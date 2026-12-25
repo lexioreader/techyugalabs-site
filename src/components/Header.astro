@@ -50,10 +50,29 @@ const isActive = (href: string) => {
     position: sticky;
     top: 0;
     z-index: 50;
-    background-color: color-mix(in oklab, var(--color-bg) 85%, transparent);
-    backdrop-filter: saturate(140%) blur(12px);
-    -webkit-backdrop-filter: saturate(140%) blur(12px);
-    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 60%, transparent);
+    background-color: color-mix(in oklab, var(--color-bg) 62%, transparent);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+    border-bottom: 1px solid color-mix(in oklab, var(--color-border) 45%, transparent);
+  }
+
+  /* Gold hairline along the bottom edge, fading out at both ends. */
+  .site-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--color-gold-500) 55%, transparent) 30%,
+      color-mix(in oklab, var(--color-gold-500) 55%, transparent) 70%,
+      transparent
+    );
+    opacity: 0.6;
+    pointer-events: none;
   }
 
   .container {

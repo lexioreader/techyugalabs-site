@@ -88,6 +88,20 @@
   /* Container */
   --container-prose: 68ch;       /* long-form reading width */
   --container-wide: 72rem;       /* app pages / grids */
+
+  /* Glass surfaces + light leaks (light theme values; .dark overrides).
+     Glass = translucent fill + hairline border + a brighter top edge, the
+     same recipe as the app's Continue reading card. Leaks are the soft
+     coloured light fixed behind every page (see .ambient). */
+  --glass-bg: rgb(255 252 244 / 0.62);
+  --glass-bg-strong: rgb(255 252 244 / 0.8);
+  --glass-border: rgb(74 55 26 / 0.12);
+  --glass-edge: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 18px 40px -22px rgb(74 55 26 / 0.28);
+  --leak-gold: rgb(255 190 120 / 0.30);
+  --leak-cool: rgb(150 195 165 / 0.16);
+  --leak-soft: rgb(255 214 170 / 0.20);
+  --grain-opacity: 0.035;
 }
 
 /* --- DARK THEME OVERRIDE -------------------------------------------- */
@@ -121,6 +135,68 @@ html.dark {
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
   --shadow: 0 4px 12px rgb(0 0 0 / 0.25), 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-lg: 0 20px 40px -12px rgb(0 0 0 / 0.5);
+
+  --glass-bg: rgb(22 30 50 / 0.42);
+  --glass-bg-strong: rgb(22 30 50 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.075);
+  --glass-edge: rgb(255 255 255 / 0.13);
+  --glass-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.65);
+  --leak-gold: rgb(200 160 95 / 0.15);
+  --leak-cool: rgb(70 95 190 / 0.17);
+  --leak-soft: rgb(60 150 140 / 0.07);
+  --grain-opacity: 0.05;
+}
+
+/* --- AMBIENT LIGHT LEAKS --------------------------------------------- */
+/* One fixed layer behind every page (rendered by BaseLayout). Static
+   radial gradients plus a faint film grain so the light reads as light,
+   not a flat CSS gradient. The gold leak drifts very slowly; reduced
+   motion freezes it via the global rule at the bottom of this file. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.ambient::before,
+.ambient::after,
+.ambient .leak {
+  content: '';
+  position: absolute;
+}
+.ambient .leak {
+  width: 70vmax;
+  height: 70vmax;
+  top: -32vmax;
+  right: -22vmax;
+  background: radial-gradient(closest-side, var(--leak-gold), transparent);
+  animation: leak-drift 38s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.ambient::before {
+  inset: 0;
+  background:
+    radial-gradient(60vmax 50vmax at 0% 100%, var(--leak-cool), transparent 70%),
+    radial-gradient(40vmax 30vmax at 45% 55%, var(--leak-soft), transparent 70%);
+}
+/* Film grain: a tiny SVG noise tile, rasterised once by the browser. */
+.ambient::after {
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes leak-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-9vmax, 6vmax, 0) scale(1.12); }
+}
+
+/* Shared glass surface. Components with scoped styles reuse the same
+   tokens directly; this class is for inline MDX/HTML. */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
 }
 
 /* Theme transition smoothness — fade colors, not layout, when the toggle
@@ -201,8 +277,10 @@ html {
   text-rendering: optimizeLegibility;
 }
 
+/* Body stays transparent so the fixed .ambient layer (z-index -1) shows
+   through; the page colour itself comes from html. */
 body {
-  background-color: var(--color-bg);
+  background-color: transparent;
   color: var(--color-text);
   font-feature-settings: 'ss01', 'cv11';  /* Inter: single-story a + slashed 0 */
   line-height: 1.6;

@@ -28,19 +28,41 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'nu
   .card {
     display: block;
     padding: 1.5rem;
-    background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-edge);
+    border-radius: var(--radius-lg);
     color: inherit;
     text-decoration: none;
-    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  /* Gold light that rises from the top-left corner on hover. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      90% 70% at 0% 0%,
+      var(--leak-gold),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease;
+    pointer-events: none;
+    z-index: -1;
   }
 
   .card:hover {
-    border-color: var(--color-gold-600);
-    background: color-mix(in oklab, var(--color-surface) 50%, transparent);
-    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--color-gold-500) 35%, var(--glass-border));
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+    transform: translateY(-2px);
   }
+
+  .card:hover::before { opacity: 1; }
 
   .meta {
     display: flex;

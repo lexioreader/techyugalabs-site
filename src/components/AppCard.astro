@@ -8,14 +8,27 @@ interface Props {
 const { app } = Astro.props;
 ---
 
-<a href={`/apps/${app.slug}`} class="card" style={`--card-accent: ${app.accentColor}`}>
-  <div class="card-head">
-    <span class="dot" aria-hidden="true"></span>
-    <span class="status">{app.status === 'live' ? 'Live' : 'In development'}</span>
+<a
+  href={`/apps/${app.slug}`}
+  class="card"
+  style={`--card-accent: ${app.accentColor}; --card-glow: ${app.glowColor}`}
+>
+  <div class="card-top">
+    <div class="card-text">
+      <div class="card-head">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="status">{app.status === 'live' ? 'Live' : 'In development'}</span>
+      </div>
+
+      <h3 class="name">{app.name}</h3>
+      <p class="tagline">{app.tagline}</p>
+    </div>
+
+    <div class="icon-wrap" aria-hidden="true">
+      <img src={app.icon} alt="" width="96" height="96" loading="lazy" decoding="async" class="icon" />
+    </div>
   </div>
 
-  <h3 class="name">{app.name}</h3>
-  <p class="tagline">{app.tagline}</p>
   <p class="description">{app.description}</p>
 
   <div class="meta">
@@ -31,37 +44,94 @@ const { app } = Astro.props;
     display: flex;
     flex-direction: column;
     padding: 2rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+    border-radius: var(--radius-xl);
     color: inherit;
     text-decoration: none;
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
   }
 
+  /* Resting glow in the app's own colour, from behind the icon. */
   .card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 60%;
+    aspect-ratio: 1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--card-glow) 22%, transparent),
+      transparent
+    );
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 300ms ease, transform 400ms ease;
+    opacity: 0.75;
+  }
+
+  /* Warm sweep that appears on hover. */
+  .card::after {
     content: '';
     position: absolute;
     inset: 0;
     background: radial-gradient(
-      circle at 100% 0%,
-      color-mix(in oklab, var(--card-accent) 10%, transparent),
+      120% 80% at 0% 0%,
+      var(--leak-gold),
       transparent 60%
     );
     opacity: 0;
-    transition: opacity 250ms ease;
+    transition: opacity 300ms ease;
     pointer-events: none;
+    z-index: -1;
   }
 
   .card:hover {
     transform: translateY(-2px);
-    border-color: color-mix(in oklab, var(--card-accent) 40%, var(--color-border));
-    box-shadow: var(--shadow-lg);
+    border-color: color-mix(in oklab, var(--card-accent) 35%, var(--glass-border));
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      var(--glass-shadow),
+      0 0 0 1px color-mix(in oklab, var(--card-accent) 10%, transparent);
   }
 
-  .card:hover::before { opacity: 1; }
+  .card:hover::before { opacity: 1; transform: scale(1.08); }
+  .card:hover::after { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .icon-wrap {
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    box-shadow:
+      0 18px 40px -12px color-mix(in oklab, var(--card-glow) 45%, transparent),
+      0 0 0 1px rgb(255 255 255 / 0.08);
+    overflow: hidden;
+    transition: transform 300ms ease;
+  }
+
+  .card:hover .icon-wrap { transform: translateY(-2px) rotate(-2deg); }
+
+  .icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* The source icon has its own rounded square; scale it slightly so the
+       wrapper's corner radius is the one you see. */
+    transform: scale(1.06);
+  }
 
   .card-head {
     display: inline-flex;
@@ -79,13 +149,13 @@ const { app } = Astro.props;
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--card-accent);
-    box-shadow: 0 0 10px var(--card-accent);
+    background: var(--card-glow);
+    box-shadow: 0 0 10px var(--card-glow);
   }
 
   .name {
     font-family: var(--font-serif);
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
     font-weight: 500;
     color: var(--color-text);
     margin: 0 0 0.375rem;
@@ -106,6 +176,7 @@ const { app } = Astro.props;
     line-height: 1.6;
     flex: 1;
     margin: 0 0 1.5rem;
+    max-width: 70ch;
   }
 
   .meta {
@@ -113,7 +184,7 @@ const { app } = Astro.props;
     align-items: center;
     justify-content: space-between;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--glass-border);
   }
 
   .platforms {
@@ -124,9 +195,10 @@ const { app } = Astro.props;
   .platform {
     font-size: var(--text-xs);
     color: var(--color-text-dim);
-    padding: 0.25rem 0.5rem;
-    background: var(--color-ink-800);
-    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.625rem;
+    background: color-mix(in oklab, var(--color-ink-800) 70%, transparent);
+    border: 1px solid var(--glass-border);
+    border-radius: 100px;
   }
 
   .arrow {
@@ -136,4 +208,10 @@ const { app } = Astro.props;
   }
 
   .card:hover .arrow { transform: translateX(4px); }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.5rem; }
+    .icon-wrap { width: 64px; height: 64px; border-radius: 16px; }
+    .name { font-size: var(--text-2xl); }
+  }
 </style>
