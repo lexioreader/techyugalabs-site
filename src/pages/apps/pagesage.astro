@@ -8,27 +8,27 @@ const features = [
   {
     title: 'Reads PDFs and EPUBs',
     body:
-      'PDF and EPUB, including scanned PDFs with no selectable text. The on-device OCR kicks in only when a page needs it, silently in the background.',
+      'PDF and EPUB in one library, including scanned PDFs with no selectable text. EPUBs get real page numbers and reopen at your exact spot. Text recognition for scanned pages runs on your phone, starting with the page you are on. Add several books or a whole folder at once.',
   },
   {
     title: 'Offline AI, not cloud AI',
     body:
-      'Summarize a chapter, ask a question about the page, translate a word: all on your device. Nothing is uploaded, nothing is logged, nothing trains anyone else\'s model.',
+      'Explain a hard passage, summarize the page, ask a question about it, see what a word means in its sentence: all on your device. Try each AI feature free 5 times. Nothing is uploaded, nothing is logged, nothing trains anyone else\'s model.',
   },
   {
     title: 'Dictionary and translation for dozens of languages',
     body:
-      'Tap a word. Get the definition first, translation as fallback. Offline dictionary for English, with Wiktionary packs for Portuguese, Spanish, Indonesian, German, and Korean. No data fees on a plane or a hike.',
+      'Tap a word for an offline English dictionary with definitions and pronunciation. Translation into 50+ languages works offline after a one-time language download, and when you are online, names and rare words fall back to Wikipedia and Wiktionary.',
   },
   {
     title: 'Neural narration',
     body:
-      'High-quality on-device voices (Lessac, Amy, Ryan) that turn a PDF into a listenable book. No streaming latency, no quota, no account.',
+      'Your phone\'s own voices are free. Pro adds natural on-device voices (Supertonic, LJSpeech and Lessac) that turn any book into something you can listen to. No streaming, no quota, no account.',
   },
   {
     title: 'Focus Beam and themed modes',
     body:
-      'Four free themes (Classic, Sepia, Dark, Lamp). Focus Beam dims the page around what you\'re reading. Reflow mode reshapes a textbook PDF into something that fits a phone screen.',
+      'Four free themes (Classic, Midnight, Forest, Cream) and five page colours. Focus Beam dims the page around what you\'re reading. Text view reshapes a dense PDF into something that fits a phone screen.',
   },
   {
     title: 'Pay once. Keep forever.',
@@ -41,7 +41,7 @@ const principles = [
   { label: 'No account', body: 'No sign-up. The app opens to your books.' },
   { label: 'No ads', body: 'Ever. The app is the product.' },
   { label: 'No tracking', body: 'Anonymous crash + usage telemetry only. No per-user profile.' },
-  { label: 'No cloud sync we didn\'t ask for', body: 'Sync is BYO-cloud (Obsidian/Joplin pattern), not a server we run.' },
+  { label: 'No cloud sync we didn\'t ask for', body: 'Backups are a file you keep. Future sync will be BYO-cloud (Obsidian/Joplin pattern), not a server we run.' },
 ];
 
 const faq = [
@@ -51,11 +51,11 @@ const faq = [
   },
   {
     q: 'Is the AI any good?',
-    a: 'It runs Qwen 3 on-device for chapter summaries, page Q&A, key points, and contextual word meanings. It won\'t replace GPT-4, but for reading-adjacent tasks on a book you already have, it\'s more useful than it is impressive.',
+    a: 'It runs Liquid AI\'s LFM2.5 (1.2B) on your phone for passage explanations, page summaries, key points, page Q&A, and contextual word meanings. It won\'t replace a large cloud model, but for reading-adjacent tasks on a book you already have, it\'s more useful than it is impressive.',
   },
   {
     q: 'How big is the download?',
-    a: 'The app itself is small. The on-device AI model is 1 to 2 GB depending on your device and downloads once on first use. Neural narrator voices are 50 to 80 MB each, downloaded only when you pick one.',
+    a: 'The app itself is small. The on-device AI model is about 730 MB and downloads once on first use. Neural narrator voices are about 80 to 120 MB each, downloaded only when you pick one.',
   },
   {
     q: 'Does it support non-English books?',
@@ -73,8 +73,8 @@ const faq = [
 // in the hero. Update both numbers together when the Play Store listing
 // moves materially (±0.1 stars or ±10 reviews).
 const PLAY_RATING = {
-  value: '4.8',
-  count: '55',
+  value: '4.7',
+  count: '59',
 };
 
 const articleSchema = {
