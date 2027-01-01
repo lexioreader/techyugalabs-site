@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config'
 import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
+import { rehypePlayLinks } from './src/lib/playLinks.mjs'
 
 // TechYuga Labs studio site Astro config.
 //
@@ -24,6 +25,12 @@ export default defineConfig({
       priority: 0.7,
     }),
   ],
+
+  // Tags our own Play Store links in guides with the guide's slug, so Play
+  // Console shows which guide brings installs. MDX inherits this config.
+  markdown: {
+    rehypePlugins: [rehypePlayLinks],
+  },
 
   vite: {
     plugins: [tailwindcss()],
