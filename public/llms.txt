@@ -6,7 +6,7 @@ TechYuga Labs ships software that respects the person using it: no account requi
 
 ## Apps
 
-- [ReadYuga](https://techyugalabs.com/apps/pagesage/): The offline AI ebook reader. Reads PDFs and EPUBs with an on-device AI companion (chapter summaries, page Q&A, contextual meanings) and neural voices (Lessac, Amy, Ryan). No account, no cloud, no subscription. Android only. Single one-time Pro unlock for all premium features.
+- [ReadYuga](https://techyugalabs.com/apps/pagesage/): The offline AI ebook reader. Reads PDFs and EPUBs with an on-device AI companion (page summaries, page Q&A, contextual meanings) and neural voices (Supertonic, LJSpeech). No account, no cloud, no subscription. Android only. Single one-time Pro unlock for all premium features.
 
 ## Guides
 

@@ -22,7 +22,7 @@ Skip the rest of the guide if one of these matches you:
 
 - **You want a free, ad-free reader that opens every format you've ever downloaded.** Install [ReadEra](https://play.google.com/store/apps/details?id=org.readera). It handles EPUB, MOBI, AZW3, PDF, DJVU, FB2, DOC, DOCX, RTF, ODT, TXT, CBR, CBZ, and even files inside ZIP or RAR archives. No ads, no account, no subscription. If you want an iOS version too, ReadEra is on the App Store; ReadYuga is Android-only right now.
 - **You want on-device AI (passage explanations, page summaries, contextual word meanings), free unlimited OCR for scanned PDFs, neural voices, and a Focus Beam reading mode, all in one app.** Install [ReadYuga](https://play.google.com/store/apps/details?id=com.pagesage.app). The free tier is more feature-rich than most paid readers in this category. A single one-time Pro unlock covers every premium feature. No subscription. ([More about ReadYuga →](/apps/pagesage))
-- **You read scanned-only PDFs regularly.** ReadYuga. It has free, unlimited on-device OCR that makes scanned textbooks searchable, highlightable, and audibly readable. ReadEra opens scanned PDFs as images but does not extract text.
+- **You read scanned-only PDFs regularly.** ReadYuga. It has free, unlimited on-device OCR that lets you look up words, highlight, and listen in scanned textbooks. ReadEra opens scanned PDFs as images but does not extract text.
 - **You read a lot of MOBI, AZW3, DJVU, FB2, or comic archives.** ReadEra. ReadYuga focuses on EPUB and PDF and doesn't open those formats.
 - **A lot of serious readers install both.** That's a legitimate answer. ReadEra for the long tail of formats and the tidy library view, ReadYuga for the AI-assisted study sessions and the scanned textbooks.
 
@@ -55,7 +55,7 @@ Before the deep dive, here's the honest matrix.
 | | ReadEra | ReadYuga |
 |---|---|---|
 | Base price | Free | Free |
-| Premium price (one-time) | $14.99 | Around $7.99 |
+| Premium price (one-time) | $14.99 | Around $6.99 |
 | Subscription | No | No |
 | Ads (free tier) | No | No |
 | Account required | No | No |
@@ -83,7 +83,7 @@ Before the deep dive, here's the honest matrix.
 | Cloud sync | Google Drive (Premium) | None; one-file backup and restore instead |
 | Text-to-speech | Yes (system voices), background TTS with Premium | System voices free, neural voices with Pro |
 | On-device AI (summaries, Q&A) | No | **Yes, local LFM2.5; 5 free tries per feature, then Pro** |
-| PDF signing, form fill, merge | No | **Yes, with Pro** |
+| PDF signing, form fill, merge | No | **Signing and forms free, merge with Pro** |
 | Camera scan to PDF | No | Yes, 5 free scans a month, unlimited with Pro |
 
 Two clear patterns in that table. ReadEra wins on **format breadth** and the iOS version. ReadYuga wins on **feature density within the EPUB and PDF niche**, especially around on-device AI, OCR, neural voices, and reading-adjacent helpers (Focus Beam, vocabulary review).
@@ -114,7 +114,7 @@ Which flow is better depends on your reading style. If you look up words rarely,
 
 ReadEra opens a scanned-only PDF by displaying the images. That is correct behaviour for a pure reader. You can read it like a comic. What you cannot do is search it, select text, look up a word, highlight by tapping, or have it read aloud. There is no text layer, so text-dependent features are off the table.
 
-ReadYuga handles this case specifically. The app triages the PDF on import (sampling several pages to detect if there is a usable text layer), and if the file is scanned it offers to recognize the text using on-device ML Kit OCR. Recognition runs in the background, starting with the page you're on, so you can keep reading while the rest is processed. Once complete, you can tap any word, highlight, search, and use read-aloud. The OCR is unlimited and free in the base app.
+ReadYuga handles this case specifically. The app triages the PDF on import (sampling several pages to detect if there is a usable text layer), and if the file is scanned it offers to recognize the text using on-device ML Kit OCR. Recognition runs in the background, starting with the page you're on, so you can keep reading while the rest is processed. Once complete, you can tap any word, highlight, and use read-aloud. The OCR is unlimited and free in the base app.
 
 If you don't read scanned PDFs, ignore this entirely. If you read even one scanned textbook, zine, or old document per month, the difference is real.
 
@@ -124,7 +124,7 @@ Both apps have text-to-speech, which I got wrong in an earlier draft of this gui
 
 ReadEra's TTS uses your device's system voices (Google TTS or Samsung TTS, depending on the phone). You get speed adjustment, repeat options, and sentence-level playback. Users praise it as a genuine strength of the app. ReadEra Premium adds background TTS, which keeps the audio playing when the screen locks or you switch to another app. Without Premium, TTS pauses when the screen locks.
 
-ReadYuga's free TTS also uses your device's system voices. With Pro, you unlock neural voices (Supertonic, LJSpeech and Lessac) that run on-device at a quality closer to Audible-level narration than typical system TTS. ReadYuga's audio is designed to be a continuous reading experience: auto page turn, subtitle-style sentence highlighting synced with the voice, and background playback.
+ReadYuga's free TTS also uses your device's system voices. With Pro, you unlock neural voices (Supertonic and LJSpeech) that run on-device at a quality closer to Audible-level narration than typical system TTS. ReadYuga's audio is designed to be a continuous reading experience: auto page turn, subtitle-style sentence highlighting synced with the voice, and background playback.
 
 So the honest comparison is **voice quality and continuity**, not presence or absence. Both apps read books aloud. ReadEra's TTS is tasteful and free (background TTS with $14.99 Premium). ReadYuga's free TTS is the same quality; ReadYuga Pro's neural voices are higher fidelity and run entirely on your phone with no streaming, no quota, and no subscription.
 
@@ -174,7 +174,7 @@ Both apps avoid the modern reader-app pattern of pushing you into a monthly subs
 
 **ReadEra Premium** is $14.99 as a one-time purchase, with a 30-day money-back guarantee. It adds Google Drive sync (books, progress, bookmarks, quotes across devices), background TTS, imported fonts, page thumbnails for faster navigation, and CHM format support. ReadEra's own developer has said no advertising and no in-app purchases beyond that, as a policy.
 
-**ReadYuga Pro** is around $7.99 as a one-time purchase (localised to each market). It unlocks on-device AI, neural voices, premium themes, PDF signing and form-fill, PDF tools, and quote card exports, plus future Pro features at no additional cost. The free tier is complete enough to live in for months before deciding whether Pro is worth it.
+**ReadYuga Pro** is around $6.99 as a one-time purchase (localised to each market). It unlocks on-device AI, neural voices, premium themes, PDF tools (merging and page editing), and quote card exports, plus future Pro features at no additional cost. The free tier is complete enough to live in for months before deciding whether Pro is worth it.
 
 Neither app has ads. Neither has a subscription. If you're coming from Audible, Scribd, or any reader with "unlimited" in its name, this pricing model will feel almost suspicious. It is not. It is what Android reading looked like before 2019, and it is what both apps consciously preserve.
 
@@ -235,7 +235,7 @@ No. ReadEra is a pure reader without AI features as of December 2026. It focuses
 
 ### Does ReadEra have text-to-speech?
 
-Yes. ReadEra has built-in TTS using your device's system voices, with speed and repeat controls. Background TTS (audio keeps playing when the screen locks) is a ReadEra Premium feature. ReadYuga also has TTS (system voices in free, neural voices via Piper in Pro).
+Yes. ReadEra has built-in TTS using your device's system voices, with speed and repeat controls. Background TTS (audio keeps playing when the screen locks) is a ReadEra Premium feature. ReadYuga also has TTS (system voices in free, neural voices in Pro).
 
 ### Can ReadYuga open MOBI files?
 
@@ -247,11 +247,11 @@ ReadEra Premium syncs via Google Drive (books, progress, bookmarks, quotes). Rea
 
 ### Which one is better for scanned PDFs?
 
-ReadYuga, clearly. It detects scanned PDFs on import and offers free unlimited on-device OCR to make the text searchable, highlightable, and audibly readable. ReadEra displays scanned PDFs as images with no text extraction, which is correct for a pure reader but not useful if you need to engage with the text.
+ReadYuga, clearly. It detects scanned PDFs on import and offers free unlimited on-device OCR so you can look up words, highlight, and listen. ReadEra displays scanned PDFs as images with no text extraction, which is correct for a pure reader but not useful if you need to engage with the text.
 
 ### Are ReadEra and ReadYuga both really free?
 
-Yes, both have genuinely usable free tiers. ReadEra is free with an optional one-time Premium upgrade at $14.99 (with a 30-day money-back guarantee); many ReadEra users never buy Premium because the free version is already complete. ReadYuga is free with an optional one-time Pro unlock around $7.99 for premium features. Neither has ads, subscriptions, or forced accounts.
+Yes, both have genuinely usable free tiers. ReadEra is free with an optional one-time Premium upgrade at $14.99 (with a 30-day money-back guarantee); many ReadEra users never buy Premium because the free version is already complete. ReadYuga is free with an optional one-time Pro unlock around $6.99 for premium features. Neither has ads, subscriptions, or forced accounts.
 
 ### Can I use both apps on the same phone?
 
