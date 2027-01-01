@@ -2,7 +2,7 @@
 
 > TechYuga Labs is an independent software practice founded by Akshay C K. Each app is designed with intent, considered end-to-end, and shipped only when it is actually ready. The first live app is ReadYuga, an offline AI ebook reader for Android.
 
-TechYuga Labs ships software that respects the person using it: no account requirements, no ads, no subscriptions when a one-time purchase will do, no cloud when the work can run on-device. The studio publishes long-form guides on reading tools, privacy, on-device AI, and the mechanics of attention — all research-tested and signed by a named author.
+TechYuga Labs ships software that respects the person using it: no account requirements, no ads, no subscriptions when a one-time purchase will do, no cloud when the work can run on-device. The studio publishes long-form guides on reading tools, privacy, on-device AI, and the mechanics of attention — all researched and signed by a named author.
 
 ## Apps
 
@@ -10,7 +10,7 @@ TechYuga Labs ships software that respects the person using it: no account requi
 
 ## Guides
 
-- [Book Reading Apps: 7 Options Tested in 2026](https://techyugalabs.com/guides/book-reading-apps/): A practical, tested comparison of ReadEra, ReadYuga, Moon+ Reader, Librera Pro, FullReader, Kotobee Reader, and @Voice Aloud Reader. Includes honest disclosure that TechYuga Labs builds ReadYuga, with scenario-matched recommendations so each reader finds the right tool for their use case.
+- [Book Reading Apps: 7 Options Compared](https://techyugalabs.com/guides/book-reading-apps/): A practical comparison of ReadEra, ReadYuga, Moon+ Reader, Librera Pro, FullReader, Kotobee Reader, and @Voice Aloud Reader. Includes honest disclosure that TechYuga Labs builds ReadYuga, with scenario-matched recommendations so each reader finds the right tool for their use case.
 
 ## About
 
